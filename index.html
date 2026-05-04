@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legend Barbershop — Cancún</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --black: #0A0A0A;
+    --charcoal: #1A1A1A;
+    --carbon: #2A2A2A;
+    --bone: #F5F0E8;
+    --muted: #888880;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--bone);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s cubic-bezier(.22,1,.36,1), opacity 0.3s ease;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    padding: 1rem 3rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--bone);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black) !important;
+    background: var(--gold);
+    padding: 0.6rem 1.4rem;
+    transition: all 0.3s ease !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+  /* Hero */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.04) 0%, transparent 50%),
+      linear-gradient(135deg, #0A0A0A 0%, #1a1a1a 50%, #0A0A0A 100%);
+    will-change: transform;
+  }
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s 0.3s ease forwards;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s 0.5s ease forwards;
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px var(--bone);
+    color: transparent;
+  }
+  .hero-title .gold { color: var(--gold); }
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s 0.7s ease forwards;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s 0.9s ease forwards;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(.22,1,.36,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(201,168,76,0.3); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-secondary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bone);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+  }
+  .btn-secondary:hover { color: var(--gold); gap: 0.9rem; }
+  .hero-number {
+    position: absolute;
+    right: 3rem;
+    bottom: 10%;
+    font-family: 'Playfair Display', serif;
+    font-size: 20vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s ease forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  .scroll-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+
+  /* Section shared */
+  section { position: relative; z-index: 1; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,168,76,0.3);
+    max-width: 60px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  /* About strip */
+  #about {
+    padding: 6rem 3rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .about-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .about-stat-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 3rem; }
+
+  /* Services */
+  #servicios {
+    padding: 8rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+  }
+  .service-card {
+    background: var(--charcoal);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(.22,1,.36,1);
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+    transform-origin: left;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .service-card:hover { background: #222; transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover::after { opacity: 1; }
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+    transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+  }
+  .service-card:hover .service-icon { transform: scale(1.15) rotate(-5deg); }
+  .service-num {
+    position: absolute;
+    top: 1.5rem; right: 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    transition: color 0.5s ease;
+  }
+  .service-card:hover .service-num { color: rgba(201,168,76,0.06); }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .service-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+  }
+  .service-price span { font-size: 0.75rem; font-family: 'Barlow', sans-serif; color: var(--muted); }
+
+  /* Barbers */
+  #barberos {
+    padding: 8rem 3rem;
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+  #barberos::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .barberos-inner { max-width: 1200px; margin: 0 auto; }
+  .barberos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .barber-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--carbon);
+    transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+  }
+  .barber-card:hover { transform: translateY(-8px); }
+  .barber-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(40%) contrast(1.05);
+    transition: filter 0.5s ease, transform 0.6s cubic-bezier(.22,1,.36,1);
+  }
+  .barber-card:hover .barber-photo { filter: grayscale(0%) contrast(1.1); transform: scale(1.04); }
+  .barber-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 50%, transparent 100%);
+    padding: 2.5rem 1.75rem 2rem;
+    transform: translateY(40px);
+    transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+  }
+  .barber-card:hover .barber-overlay { transform: translateY(0); }
+  .barber-badge {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .barber-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .barber-specialty {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .barber-social { display: flex; gap: 0.75rem; }
+  .barber-social a {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .barber-social a:hover { border-color: var(--gold); color: var(--gold); }
+  .barber-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .barber-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+  }
+  .barber-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.3);
+    line-height: 1;
+    z-index: 1;
+  }
+  .barber-scissors {
+    font-size: 2rem;
+    opacity: 0.3;
+    z-index: 1;
+  }
+
+  /* Gallery */
+  #galeria {
+    padding: 8rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(3, 200px);
+    gap: 4px;
+    margin-top: 4rem;
+  }
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+    background: var(--carbon);
+  }
+  .gallery-item:nth-child(1) { grid-column: 1/6; grid-row: 1/3; }
+  .gallery-item:nth-child(2) { grid-column: 6/9; grid-row: 1/2; }
+  .gallery-item:nth-child(3) { grid-column: 9/13; grid-row: 1/2; }
+  .gallery-item:nth-child(4) { grid-column: 6/10; grid-row: 2/3; }
+  .gallery-item:nth-child(5) { grid-column: 10/13; grid-row: 2/4; }
+  .gallery-item:nth-child(6) { grid-column: 1/5; grid-row: 3/4; }
+  .gallery-item:nth-child(7) { grid-column: 5/10; grid-row: 3/4; }
+  .gallery-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1c1c1c, #252525);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.6s cubic-bezier(.22,1,.36,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-item:hover .gallery-inner { transform: scale(1.05); }
+  .gallery-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(201,168,76,0.03) 0px,
+      rgba(201,168,76,0.03) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+  }
+  .gallery-label {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .gallery-item:hover .gallery-label { opacity: 1; }
+  .gallery-label-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.5);
+    padding: 0.5rem 1.25rem;
+  }
+  .gallery-icon {
+    font-size: 2rem;
+    opacity: 0.1;
+  }
+
+  /* Testimonials */
+  #testimonios {
+    padding: 8rem 3rem;
+    background: var(--charcoal);
+    overflow: hidden;
+  }
+  .testimonios-inner { max-width: 1200px; margin: 0 auto; }
+  .testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .testimonial-card {
+    background: var(--carbon);
+    padding: 2.5rem;
+    border-top: 2px solid var(--gold);
+    transition: transform 0.4s cubic-bezier(.22,1,.36,1), box-shadow 0.4s ease;
+  }
+  .testimonial-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.25rem;
+  }
+  .testimonial-text {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #b0a898;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--gold), rgba(201,168,76,0.3));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--black);
+  }
+  .author-name { font-weight: 500; font-size: 0.9rem; }
+  .author-role { font-size: 0.75rem; color: var(--muted); }
+
+  /* Location */
+  #ubicacion {
+    padding: 8rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .location-info { display: flex; flex-direction: column; gap: 2.5rem; }
+  .location-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  .location-icon {
+    width: 48px; height: 48px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+  .location-item:hover .location-icon { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .location-item-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .location-item-value {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--bone);
+  }
+  .location-item-value a {
+    color: var(--bone);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .location-item-value a:hover { color: var(--gold); }
+  .map-placeholder {
+    background: var(--charcoal);
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .map-marker {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    text-align: center;
+  }
+  .map-marker-dot {
+    width: 20px; height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: relative;
+    animation: markerPulse 2s ease infinite;
+  }
+  .map-marker-dot::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    animation: markerRing 2s ease infinite;
+  }
+  .map-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 0.75rem 1.75rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  .map-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* CTA Band */
+  #cta-band {
+    padding: 6rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), transparent 50%, rgba(201,168,76,0.04));
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .cta-band-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .cta-band-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* Footer */
+  footer {
+    padding: 4rem 3rem 2rem;
+    background: #050505;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 2rem;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline { font-size: 0.9rem; color: var(--muted); line-height: 1.7; max-width: 300px; }
+  .footer-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-links a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: block;
+  }
+  .footer-links a:hover { color: var(--gold); transform: translateX(4px); }
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .social-btn {
+    width: 42px; height: 42px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: var(--muted);
+    transition: all 0.3s ease;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(136,136,128,0.5);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  @keyframes markerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  @keyframes markerRing {
+    0% { opacity: 0.8; transform: scale(1); }
+    100% { opacity: 0; transform: scale(2.5); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+  .delay-5 { transition-delay: 0.5s; }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { padding: 1.25rem 1.5rem; }
+    nav.scrolled { padding: 0.85rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-content { padding: 0 1.5rem; }
+    #about { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    #servicios { padding: 5rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    #barberos { padding: 5rem 1.5rem; }
+    .barberos-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    #galeria { padding: 5rem 1.5rem; }
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: unset;
+      gap: 3px;
+    }
+    .gallery-item { grid-column: unset !important; grid-row: unset !important; aspect-ratio: 1; }
+    #testimonios { padding: 5rem 1.5rem; }
+    .testimonios-grid { grid-template-columns: 1fr; }
+    #ubicacion { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+    #cta-band { padding: 5rem 1.5rem; }
+    footer { padding: 3rem 1.5rem 2rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-number { font-size: 40vw; opacity: 0.015; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Legend<span>.</span></div>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#barberos">El Equipo</a>
+    <a href="#galeria">Galería</a>
+    <a href="#testimonios">Reseñas</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="https://wa.me/529989070380" class="nav-cta" target="_blank">Reservar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Est. Cancún — Premium Barbershop</div>
+    <h1 class="hero-title">
+      Donde<br>
+      <span class="outline">el estilo</span><br>
+      <span class="gold">se forja.</span>
+    </h1>
+    <p class="hero-sub">
+      Más que un corte — una experiencia. En Legend Barbershop elevamos cada servicio al nivel del arte con técnica, precisión y carácter.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/529989070380" class="btn-primary" target="_blank">
+        <span>✂ Reserva tu cita</span>
+      </a>
+      <a href="#servicios" class="btn-secondary">
+        Ver servicios <span>→</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-number">L</div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <div class="scroll-text">Scroll</div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div id="about">
+  <div>
+    <div class="section-label reveal">Nuestra historia</div>
+    <h2 class="section-title reveal delay-1">Tradición con<br>visión moderna.</h2>
+    <p style="color:var(--muted);line-height:1.8;margin-top:1.5rem;font-size:0.95rem;" class="reveal delay-2">
+      En Legend Barbershop fusionamos técnicas clásicas con tendencias contemporáneas. Cada visita es un ritual — desde el momento en que entras hasta el último detalle del acabado.
+    </p>
+  </div>
+  <div>
+    <div class="about-stats">
+      <div class="about-stat reveal delay-1">
+        <div class="about-stat-num">5+</div>
+        <div class="about-stat-label">Años de experiencia</div>
+      </div>
+      <div class="about-stat reveal delay-2">
+        <div class="about-stat-num">3K+</div>
+        <div class="about-stat-label">Clientes satisfechos</div>
+      </div>
+      <div class="about-stat reveal delay-3">
+        <div class="about-stat-num">3</div>
+        <div class="about-stat-label">Maestros barberos</div>
+      </div>
+      <div class="about-stat reveal delay-4">
+        <div class="about-stat-num">100%</div>
+        <div class="about-stat-label">Satisfacción garantizada</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicios">
+  <div class="section-label reveal">Lo que ofrecemos</div>
+  <h2 class="section-title reveal delay-1">Servicios<br><span style="color:var(--gold)">premium.</span></h2>
+  <div class="services-grid">
+    <div class="service-card reveal delay-1">
+      <div class="service-num">01</div>
+      <span class="service-icon">✂</span>
+      <div class="service-name">Corte Clásico</div>
+      <p class="service-desc">Corte tradicional con tijeras y máquina. Acabado impecable con navaja y fijado profesional.</p>
+      <div class="service-price">Desde $150 <span>MXN</span></div>
+    </div>
+    <div class="service-card reveal delay-2">
+      <div class="service-num">02</div>
+      <span class="service-icon">🪒</span>
+      <div class="service-name">Barba & Perfilado</div>
+      <p class="service-desc">Definición, afeitado con navaja caliente y aceites esenciales para una barba perfecta.</p>
+      <div class="service-price">Desde $120 <span>MXN</span></div>
+    </div>
+    <div class="service-card reveal delay-3">
+      <div class="service-num">03</div>
+      <span class="service-icon">👑</span>
+      <div class="service-name">Combo Legend</div>
+      <p class="service-desc">Corte + barba + lavado + mascarilla facial. La experiencia completa de la casa.</p>
+      <div class="service-price">Desde $280 <span>MXN</span></div>
+    </div>
+    <div class="service-card reveal delay-1">
+      <div class="service-num">04</div>
+      <span class="service-icon">💎</span>
+      <div class="service-name">Fade & Degradado</div>
+      <p class="service-desc">Degradados precisos: skin fade, mid fade, high fade. Definición exacta al milímetro.</p>
+      <div class="service-price">Desde $180 <span>MXN</span></div>
+    </div>
+    <div class="service-card reveal delay-2">
+      <div class="service-num">05</div>
+      <span class="service-icon">🎨</span>
+      <div class="service-name">Diseños & Líneas</div>
+      <p class="service-desc">Arte en el cabello: diseños personalizados, líneas geométricas y patrones únicos.</p>
+      <div class="service-price">Desde $100 <span>MXN</span></div>
+    </div>
+    <div class="service-card reveal delay-3">
+      <div class="service-num">06</div>
+      <span class="service-icon">🌿</span>
+      <div class="service-name">Tratamiento Capilar</div>
+      <p class="service-desc">Hidratación profunda, nutrición del cuero cabelludo y masaje relajante premium.</p>
+      <div class="service-price">Desde $200 <span>MXN</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BARBERS -->
+<section id="barberos">
+  <div class="barberos-inner">
+    <div class="section-label reveal">El equipo</div>
+    <h2 class="section-title reveal delay-1">Los<br><span style="color:var(--gold)">artesanos.</span></h2>
+    <div class="barberos-grid">
+
+      <!-- Barber 1 -->
+      <div class="barber-card reveal delay-1">
+        <div class="barber-placeholder">
+          <div class="barber-initials">JL</div>
+          <div class="barber-scissors">✂</div>
+        </div>
+        <div class="barber-overlay">
+          <div class="barber-badge">Master Barber</div>
+          <div class="barber-name">Jorge Luis</div>
+          <div class="barber-specialty">Fundador · Fade & Diseños</div>
+          <div class="barber-social">
+            <a href="https://www.instagram.com/_legend_barbershop" target="_blank">ig</a>
+            <a href="https://www.tiktok.com/@legendbarbershopcun" target="_blank">tt</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barber 2 -->
+      <div class="barber-card reveal delay-2">
+        <div class="barber-placeholder">
+          <div class="barber-initials">RM</div>
+          <div class="barber-scissors">✂</div>
+        </div>
+        <div class="barber-overlay">
+          <div class="barber-badge">Senior Barber</div>
+          <div class="barber-name">Roberto M.</div>
+          <div class="barber-specialty">Especialista en Barba</div>
+          <div class="barber-social">
+            <a href="https://www.instagram.com/_legend_barbershop" target="_blank">ig</a>
+            <a href="https://www.tiktok.com/@legendbarbershopcun" target="_blank">tt</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barber 3 -->
+      <div class="barber-card reveal delay-3">
+        <div class="barber-placeholder">
+          <div class="barber-initials">CA</div>
+          <div class="barber-scissors">✂</div>
+        </div>
+        <div class="barber-overlay">
+          <div class="barber-badge">Barber Artist</div>
+          <div class="barber-name">Carlos A.</div>
+          <div class="barber-specialty">Diseños · Tratamientos</div>
+          <div class="barber-social">
+            <a href="https://www.instagram.com/_legend_barbershop" target="_blank">ig</a>
+            <a href="https://www.tiktok.com/@legendbarbershopcun" target="_blank">tt</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="galeria">
+  <div class="section-label reveal">Portfolio visual</div>
+  <h2 class="section-title reveal delay-1">El trabajo<br><span style="color:var(--gold)">habla solo.</span></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal delay-1">
+      <div class="gallery-inner">
+        <div class="gallery-pattern"></div>
+        <span class="gallery-icon">✂</span>
+        <div class="gallery-label"><span class="gallery-label-text">Fade Clásico</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal delay-2">
+      <div class="gallery-inner">
+        <div class="gallery-pattern"></div>
+        <span class="gallery-icon">🪒</span>
+        <div class="gallery-label"><span class="gallery-label-text">Barba</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal delay-3">
+      <div class="gallery-inner">
+        <div class="gallery-pattern"></div>
+        <span class="gallery-icon">💈</span>
+        <div class="gallery-label"><span class="gallery-label-text">Diseño</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal delay-2">
+      <div class="gallery-inner">
+        <div class="gallery-pattern"></div>
+        <span class="gallery-icon">👑</span>
+        <div class="gallery-label"><span class="gallery-label-text">Skin Fade</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal delay-4">
+      <div class="gallery-inner">
+        <div class="gallery-pattern"></div>
+        <span class="gallery-icon">✂</span>
+        <div class="gallery-label"><span class="gallery-label-text">Premium</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal delay-1">
+      <div class="gallery-inner">
+        <div class="gallery-pattern"></div>
+        <span class="gallery-icon">🎨</span>
+        <div class="gallery-label"><span class="gallery-label-text">Arte</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal delay-3">
+      <div class="gallery-inner">
+        <div class="gallery-pattern"></div>
+        <span class="gallery-icon">💎</span>
+        <div class="gallery-label"><span class="gallery-label-text">Acabado</span></div>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:2rem;font-size:0.8rem;color:var(--muted);letter-spacing:0.1em;" class="reveal">
+    Síguenos en Instagram para ver más trabajos →
+    <a href="https://www.instagram.com/_legend_barbershop" target="_blank" style="color:var(--gold);text-decoration:none;"> @_legend_barbershop</a>
+  </p>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonios">
+  <div class="testimonios-inner">
+    <div class="section-label reveal">Lo que dicen</div>
+    <h2 class="section-title reveal delay-1">Clientes que<br><span style="color:var(--gold)">confían.</span></h2>
+    <div class="testimonios-grid">
+      <div class="testimonial-card reveal delay-1">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p class="testimonial-text">"El mejor corte que me han dado en Cancún. El ambiente es increíble y el equipo sabe exactamente lo que quieres. Ya no voy a ningún otro lado."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MA</div>
+          <div>
+            <div class="author-name">Miguel Ángel R.</div>
+            <div class="author-role">Cliente frecuente</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal delay-2">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p class="testimonial-text">"Fui por primera vez y quedé impresionado. El fade quedó perfecto, la barba impecable. Profesionales de otro nivel. Totalmente recomendado."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JH</div>
+          <div>
+            <div class="author-name">Jorge H.</div>
+            <div class="author-role">Reseña de Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal delay-3">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p class="testimonial-text">"Ambiente premium, atención de primera y resultados que superan expectativas. Si buscas calidad real en Cancún, Legend es el lugar."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">LD</div>
+          <div>
+            <div class="author-name">Luis D.</div>
+            <div class="author-role">Cliente frecuente</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="ubicacion">
+  <div class="location-info reveal-left">
+    <div>
+      <div class="section-label">Encuéntranos</div>
+      <h2 class="section-title">Visítanos<br><span style="color:var(--gold)">en Cancún.</span></h2>
+    </div>
+    <div class="location-item">
+      <div class="location-icon">📍</div>
+      <div>
+        <div class="location-item-label">Dirección</div>
+        <div class="location-item-value">
+          <a href="https://maps.app.goo.gl/sgqnaVTLsNfZ4DWW6" target="_blank">
+            Legend Barbershop, Cancún<br>Quintana Roo, México
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="location-item">
+      <div class="location-icon">📱</div>
+      <div>
+        <div class="location-item-label">WhatsApp & Teléfono</div>
+        <div class="location-item-value">
+          <a href="https://wa.me/529989070380" target="_blank">+52 998 907 0380</a>
+        </div>
+      </div>
+    </div>
+    <div class="location-item">
+      <div class="location-icon">🕐</div>
+      <div>
+        <div class="location-item-label">Horario</div>
+        <div class="location-item-value">
+          Lun – Sáb: 10:00 – 20:00<br>
+          Domingo: 11:00 – 17:00
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="reveal-right">
+    <div class="map-placeholder">
+      <div class="map-grid"></div>
+      <div class="map-marker">
+        <div class="map-marker-dot"></div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-top:0.5rem;">Legend Barbershop</div>
+      </div>
+    </div>
+    <a href="https://maps.app.goo.gl/sgqnaVTLsNfZ4DWW6" target="_blank" class="map-cta" style="display:block;text-align:center;margin-top:2px;">
+      📍 Ver en Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta-band">
+  <h2 class="cta-band-title reveal">
+    ¿Listo para tu próxima<br>
+    <span style="color:var(--gold)">transformación?</span>
+  </h2>
+  <p class="cta-band-sub reveal delay-1">
+    Agenda tu cita directamente por WhatsApp. Sin complicaciones, sin esperas. Tu estilo te espera.
+  </p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;" class="reveal delay-2">
+    <a href="https://wa.me/529989070380" class="btn-primary" target="_blank">
+      <span>💬 Reservar por WhatsApp</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Legend<span>.</span></div>
+        <p class="footer-tagline">Donde la tradición del barbero clásico se encuentra con el estilo contemporáneo. Cancún, México.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/_legend_barbershop" target="_blank" class="social-btn" title="Instagram">ig</a>
+          <a href="https://www.tiktok.com/@legendbarbershopcun" target="_blank" class="social-btn" title="TikTok">tt</a>
+          <a href="https://www.facebook.com/share/18fXNDwZp1/" target="_blank" class="social-btn" title="Facebook">fb</a>
+          <a href="https://wa.me/529989070380" target="_blank" class="social-btn" title="WhatsApp">wa</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Servicios</div>
+        <div class="footer-links">
+          <a href="#servicios">Corte Clásico</a>
+          <a href="#servicios">Barba & Perfilado</a>
+          <a href="#servicios">Fade & Degradado</a>
+          <a href="#servicios">Combo Legend</a>
+          <a href="#servicios">Diseños</a>
+          <a href="#servicios">Tratamiento Capilar</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <div class="footer-links">
+          <a href="https://wa.me/529989070380" target="_blank">+52 998 907 0380</a>
+          <a href="https://www.google.com/maps/place/LEGEND+BARBERSHOP" target="_blank">Cancún, Q.R.</a>
+          <a href="https://www.instagram.com/_legend_barbershop" target="_blank">@_legend_barbershop</a>
+          <a href="https://www.tiktok.com/@legendbarbershopcun" target="_blank">@legendbarbershopcun</a>
+          <a href="https://www.facebook.com/share/18fXNDwZp1/" target="_blank">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Legend Barbershop. Todos los derechos reservados.</div>
+      <div class="footer-copy" style="color:rgba(201,168,76,0.3);">✂ Cancún, México</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Parallax Hero
+  const heroBg = document.getElementById('heroBg');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (heroBg) heroBg.style.transform = `translateY(${y * 0.4}px)`;
+  }, { passive: true });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    cursorRing.style.left = rx + 'px';
+    cursorRing.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.addEventListener('mousedown', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(0.6)';
+    cursorRing.style.transform = 'translate(-50%,-50%) scale(0.8)';
+  });
+  document.addEventListener('mouseup', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    cursorRing.style.transform = 'translate(-50%,-50%) scale(1)';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation for stats
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1800;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const num = entry.target.querySelector('.about-stat-num');
+        if (num && !num.dataset.animated) {
+          num.dataset.animated = true;
+          const text = num.textContent;
+          if (text.includes('K')) animateCounter(num, 3, 'K+');
+          else if (text.includes('%')) animateCounter(num, 100, '%');
+          else if (text.includes('+')) animateCounter(num, parseInt(text), '+');
+          else animateCounter(num, parseInt(text), '');
+        }
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.about-stat').forEach(el => statObserver.observe(el));
+
+  // Smooth section indicator
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const el = document.querySelector(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
